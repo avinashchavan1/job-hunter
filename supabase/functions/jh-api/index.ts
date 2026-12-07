@@ -941,7 +941,7 @@ async function rescoreOne(p, j) {
 import { z as z4 } from "npm:zod@4.6.7";
 var SCOPE = "https://www.googleapis.com/auth/gmail.readonly";
 var ALERT_SENDERS = ["linkedin.com", "naukri.com", "indeed.com", "instahyre.com", "foundit.in", "glassdoor.com", "iimjobs.com", "hirist.tech", "cutshort.io", "monsterindia.com", "shine.com"];
-var ORIGINS = [/^https:\/\/job\.avinashchavan\.com$/, /^https:\/\/jobhunter-app\.netlify\.app$/, /^https:\/\/[\w-]+--jobhunter-app\.netlify\.app$/, /^http:\/\/localhost:\d+$/];
+var ORIGINS = [/^https:\/\/job\.avinashchavan\.com$/, /^https:\/\/jobhunter-app-nine\.vercel\.app$/, /^https:\/\/jobhunter-app\.netlify\.app$/, /^https:\/\/[\w-]+--jobhunter-app\.netlify\.app$/, /^http:\/\/localhost:\d+$/];
 var redirectUri = () => `${env("SUPABASE_URL")}/functions/v1/jh-api/gmail-callback`;
 async function client() {
   const id = await secret("GOOGLE_CLIENT_ID");

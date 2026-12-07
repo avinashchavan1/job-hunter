@@ -1,3 +1,4 @@
+import { copyFileSync } from 'fs'
 import { resolve } from 'path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -14,7 +15,12 @@ export default defineConfig({
       '@web': resolve(import.meta.dirname, 'src')
     }
   },
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    // Vercel serves 404.html for unknown paths (Netlify uses the /* rule in _redirects instead)
+    { name: 'home-as-404', apply: 'build', closeBundle: () => copyFileSync(resolve(import.meta.dirname, 'dist/index.html'), resolve(import.meta.dirname, 'dist/404.html')) }
+  ],
   build: {
     outDir: resolve(import.meta.dirname, 'dist'),
     emptyOutDir: true,

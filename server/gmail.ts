@@ -11,7 +11,7 @@ import { SourceNotConfigured } from './sources'
 const SCOPE = 'https://www.googleapis.com/auth/gmail.readonly'
 export const ALERT_SENDERS = ['linkedin.com', 'naukri.com', 'indeed.com', 'instahyre.com', 'foundit.in', 'glassdoor.com', 'iimjobs.com', 'hirist.tech', 'cutshort.io', 'monsterindia.com', 'shine.com']
 /** Sites allowed to receive the person back after Google sign-in. */
-const ORIGINS = [/^https:\/\/job\.avinashchavan\.com$/, /^https:\/\/jobhunter-app\.netlify\.app$/, /^https:\/\/[\w-]+--jobhunter-app\.netlify\.app$/, /^http:\/\/localhost:\d+$/]
+const ORIGINS = [/^https:\/\/job\.avinashchavan\.com$/, /^https:\/\/jobhunter-app-nine\.vercel\.app$/, /^https:\/\/jobhunter-app\.netlify\.app$/, /^https:\/\/[\w-]+--jobhunter-app\.netlify\.app$/, /^http:\/\/localhost:\d+$/]
 
 const redirectUri = (): string => `${env('SUPABASE_URL')}/functions/v1/jh-api/gmail-callback`
 

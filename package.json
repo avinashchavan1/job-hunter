@@ -21,7 +21,7 @@
     "web:dev": "vite --config web/vite.config.mts",
     "web:typecheck": "tsc --noEmit -p web/tsconfig.json",
     "web:build": "npm run web:typecheck && vite build --config web/vite.config.mts",
-    "web:deploy": "npm run web:build && netlify deploy --prod --dir web/dist --site cba25219-5a91-46ed-bcef-43c80f031b18",
+    "web:deploy": "npm run web:build && node scripts/deploy-web.mjs",
     "server:typecheck": "tsc -p server/tsconfig.json",
     "server:build": "npm run server:typecheck && node scripts/build-functions.mjs",
     "server:deploy": "npm run server:build && npx -y supabase@latest functions deploy jh-api --remote=vrhcofbhrcqthbacixpb --no-verify-jwt --use-api --workdir . --yes"
